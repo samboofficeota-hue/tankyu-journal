@@ -49,6 +49,23 @@
   --v-lg: 24px;
   --v-xl: 32px;
 
+  /* ---- カードの余白（2026-12-13）----
+     カードを並べる・積む画面（ポータル／先生メニュー／ダッシュボード／ナナメの部屋）は
+     すべてこの4つで組む。個別の gap や padding を直書きしない。
+     以前は gap が 8/10/12/14/16px、カードの内側が 18〜24px とまちまちで、詰まって見えていた。 */
+  --card-gap:    24px;   /* カードとカードの間（グリッドの gap・縦に積むときの間） */
+  --card-gap-sm: 12px;   /* 一覧の行・予約枠・チップなど、小さい部品どうしの間 */
+  --card-pad:    28px 24px; /* カードの内側（上下 左右） */
+  --section-gap: 48px;   /* 見出し付きのまとまり（「いま使えるもの」「準備中」など）の間 */
+
+  /* ---- 文字の役割（2026-12-13）----
+     メニュー（押して移動する項目の名前）と本文・説明をはっきり分ける。
+     メニュー＝大きく太く・濃い色、本文＝標準の太さ・ゆったりした行間、説明＝本文より一段小さく淡い色。 */
+  --fs-menu: 19px;  --fw-menu: 700;  /* メニュー項目・カードの見出し */
+  --fs-nav:  14px;  --fw-nav:  700;  /* ヘッダーのナビ（役割表示・メニューへ戻る） */
+  --fs-body: 15px;  --fw-body: 400;  /* 本文 */
+  --fs-desc: 14px;  --fw-desc: 400;  /* カードの説明・補足 */
+
   /* ---- 既存の変数名を新パレットへ再マッピング（全画面に波及）---- */
   --green:      var(--teal-deep);
   --green-dark: var(--teal-deepest);
@@ -261,21 +278,21 @@ blockquote { background: var(--amber-soft); border-left: 5px solid var(--amber);
 
 /* ─── 先生メニュー（2026-09-01）─────────────────────────── */
 .teacher-menu-page{background:var(--canvas)}
-.topbar-role{margin-left:auto;color:var(--muted);font-size:13px;font-weight:700}
-.menu-main{max-width:900px;margin:0 auto;padding:48px 24px 64px}
+.topbar-role{margin-left:auto;color:var(--muted);font-size:var(--fs-nav);font-weight:var(--fw-nav)}
+.menu-main{max-width:960px;margin:0 auto;padding:48px 24px 64px}
 .menu-main .eyebrow{color:var(--teal-deep)}
 .menu-title{margin:6px 0 4px;font-size:28px}
 .menu-lead{margin:0 0 28px;color:var(--muted)}
-.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
-.menu-tile{position:relative;display:flex;flex-direction:column;gap:4px;padding:24px 20px 22px;
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--card-gap)}
+.menu-tile{position:relative;display:flex;flex-direction:column;gap:6px;padding:var(--card-pad);
   border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;box-shadow:var(--shadow-card);
   text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s,border-color .15s}
 .menu-tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-elev);border-color:var(--teal-200)}
 .menu-ico{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:var(--r-md);
-  background:var(--teal-100);font-size:24px;margin-bottom:8px}
-.menu-name{font-size:17px}
-.menu-desc{color:var(--muted);font-size:13px;line-height:1.6}
-.menu-arrow{position:absolute;top:22px;right:20px;color:var(--teal-deep);font-weight:800}
+  background:var(--teal-100);font-size:24px;margin-bottom:10px}
+.menu-name{font-size:var(--fs-menu);font-weight:var(--fw-menu);line-height:1.5;color:var(--ink)}
+.menu-desc{color:var(--muted);font-size:var(--fs-desc);font-weight:var(--fw-desc);line-height:1.8}
+.menu-arrow{position:absolute;top:26px;right:24px;color:var(--teal-deep);font-weight:800}
 .coming-soon{display:grid;place-items:center;gap:14px;text-align:center;margin-top:8px;
   padding:48px 20px;border:1px dashed var(--teal-200);border-radius:var(--r-lg);background:var(--teal-50);color:var(--muted);line-height:1.8}
 .coming-soon .menu-ico{width:64px;height:64px;font-size:32px}
@@ -333,7 +350,7 @@ blockquote { background: var(--amber-soft); border-left: 5px solid var(--amber);
 /* 先生ヘッダー：メニューへ戻るボタン */
 .menu-back-btn{display:inline-flex;align-items:center;height:30px;padding:0 12px;white-space:nowrap;
   border:1px solid var(--line);border-radius:var(--r-pill);background:#fff;color:var(--muted);
-  font:700 12px "Noto Sans JP",sans-serif;text-decoration:none;transition:background .15s,border-color .15s}
+  font:var(--fw-nav) 13px "Noto Sans JP",sans-serif;text-decoration:none;transition:background .15s,border-color .15s}
 .menu-back-btn:hover{background:var(--teal-50);border-color:var(--teal-200);color:var(--teal-deep)}
 /* みんなの今：先生はカードをクリックしてその生徒へ */
 .peer-card--btn{display:block;width:100%;text-align:left;font:inherit;cursor:pointer;
@@ -344,11 +361,11 @@ blockquote { background: var(--amber-soft); border-left: 5px solid var(--amber);
 .dash-wrap{max-width:1100px;margin:0 auto;padding:28px 24px 64px}
 .dash-head .eyebrow{color:var(--teal-deep)}
 .dash-head #dash-title{margin:4px 0 0;font-size:26px}
-.dash-wrap .dash-card{margin-top:20px;padding:20px 22px;border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;box-shadow:var(--shadow-card)}
+.dash-wrap .dash-card{margin-top:var(--card-gap);padding:var(--card-pad);border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;box-shadow:var(--shadow-card)}
 .dash-h2{margin:0 0 14px;font-size:15px;color:var(--ink)}
 /* KPIタイル */
-.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
-.kpi{padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;box-shadow:var(--shadow-card)}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--card-gap);margin-top:var(--card-gap)}
+.kpi{padding:20px 22px;border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;box-shadow:var(--shadow-card)}
 .kpi-label{display:block;color:var(--muted);font-size:12px;font-weight:700}
 .kpi-val{display:block;margin-top:6px;font-size:30px;line-height:1;font-weight:800;color:var(--ink)}
 .kpi-val small{font-size:13px;font-weight:700;color:var(--muted);margin-left:3px}
@@ -361,13 +378,13 @@ blockquote { background: var(--amber-soft); border-left: 5px solid var(--amber);
 .bar-legend{margin-top:8px;color:var(--muted);font-size:13px}
 .bar-legend b{color:var(--ink);font-size:16px}
 /* 回ごと */
-.session-bars{display:grid;gap:12px}
+.session-bars{display:grid;gap:var(--card-gap-sm)}
 .sbar{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:12px}
 .sbar-name{display:grid;place-items:center;width:24px;height:24px;border-radius:var(--r-sm);background:var(--teal-50);color:var(--teal-deep);font-weight:800;font-size:12px}
 .sbar.is-active .sbar-name{background:var(--coral-deep);color:#fff}
 .sbar-num{color:var(--muted);font-size:12px;font-weight:700;min-width:40px;text-align:right}
 /* 生徒チップ */
-.roster-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.roster-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:var(--card-gap-sm)}
 .rchip{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-md);background:#fff}
 .rchip-no{display:inline-grid;place-items:center;min-width:26px;height:22px;border-radius:var(--r-pill);font-size:11px;font-weight:800;background:var(--teal-100);color:var(--teal-deepest)}
 .rchip-st{font-size:11px;font-weight:700;color:var(--muted)}
@@ -426,29 +443,29 @@ blockquote { background: var(--amber-soft); border-left: 5px solid var(--amber);
    サイトの入り口（/ = portal.html）。ジャーナルと同じトークンで組む。
    ジャーナル側の「エスラボ ポータルへ戻る」テキストリンクもここ。 */
 .portal-page{background:var(--canvas);color:var(--ink)}
-.portal-shell{max-width:900px;margin:0 auto;padding:56px 24px 72px}
+.portal-shell{max-width:960px;margin:0 auto;padding:56px 24px 72px}
 .portal-brand{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;letter-spacing:var(--track)}
 .portal-head .eyebrow{margin:var(--v-xl) 0 0;color:var(--teal-deep)}
 .portal-title{margin:var(--v-xs) 0 var(--v-xs);font-size:28px;line-height:1.4}
 .portal-lead{margin:0;color:var(--muted);line-height:var(--lh-body)}
-.portal-section{margin-top:var(--v-xl)}
+.portal-section{margin-top:var(--section-gap)}
 .portal-section-title{margin:0 0 var(--v-md);font-size:14px;font-weight:700;color:var(--muted);letter-spacing:.08em}
-.portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
-.portal-tile{position:relative;display:flex;flex-direction:column;gap:4px;padding:24px 20px 22px;
+.portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--card-gap)}
+.portal-tile{position:relative;display:flex;flex-direction:column;gap:6px;padding:var(--card-pad);
   border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;box-shadow:var(--shadow-card);
   text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s,border-color .15s}
 a.portal-tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-elev);border-color:var(--teal-200)}
 .portal-ico{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:var(--r-md);
-  background:var(--teal-100);font-size:24px;margin-bottom:8px}
-.portal-name{font-size:17px;line-height:1.5;padding-right:28px}
-.portal-desc{color:var(--muted);font-size:13px;line-height:1.6}
-.portal-arrow{position:absolute;top:22px;right:20px;color:var(--teal-deep);font-weight:800}
+  background:var(--teal-100);font-size:24px;margin-bottom:10px}
+.portal-name{font-size:var(--fs-menu);font-weight:var(--fw-menu);line-height:1.5}
+.portal-desc{color:var(--muted);font-size:var(--fs-desc);font-weight:var(--fw-desc);line-height:1.8}
+.portal-arrow{position:absolute;top:26px;right:24px;color:var(--teal-deep);font-weight:800}
 .portal-tile.is-soon{background:var(--teal-50);border-style:dashed;border-color:var(--teal-200);box-shadow:none}
 .portal-tile.is-soon .portal-ico{background:#fff;filter:grayscale(1);opacity:.75}
 .portal-tile.is-soon .portal-name{color:var(--muted)}
-.portal-badge{position:absolute;top:20px;right:18px;padding:4px 10px;border-radius:var(--r-pill);
+.portal-badge{position:absolute;top:24px;right:22px;padding:4px 10px;border-radius:var(--r-pill);
   background:#fff;border:1px solid var(--teal-200);color:var(--teal-deep);font-size:11px;font-weight:700}
-.portal-foot{margin-top:var(--v-xl);padding-top:var(--v-md);border-top:1px solid var(--line);
+.portal-foot{margin-top:var(--section-gap);padding-top:var(--v-md);border-top:1px solid var(--line);
   color:var(--faint);font-size:12px;letter-spacing:var(--track)}
 @media(max-width:720px){.portal-shell{padding:36px 20px 56px}.portal-grid{grid-template-columns:1fr}}
 
@@ -466,7 +483,7 @@ a.portal-tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-elev);bor
 .naname-main .eyebrow{color:var(--teal-deep)}
 .naname-title{margin:var(--v-xs) 0 var(--v-sm);font-size:28px;line-height:1.45}
 .naname-lead{margin:0;color:var(--muted);line-height:var(--lh-body)}
-.naname-section{margin-top:var(--v-xl)}
+.naname-section{margin-top:var(--section-gap)}
 .naname-section-title{margin:0 0 var(--v-xs);font-size:14px;font-weight:700;color:var(--muted);letter-spacing:.08em}
 .naname-section-note{margin:0 0 var(--v-md);color:var(--faint);font-size:12px;line-height:1.7}
 .naname-foot-note{margin-top:var(--v-xl);padding-top:var(--v-md);border-top:1px solid var(--line);
@@ -474,12 +491,12 @@ a.portal-tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-elev);bor
 
 /* S3: 保護者同意ゲート */
 .consent-gate[hidden]{display:none}
-.consent-gate{display:flex;gap:16px;align-items:flex-start;margin-top:var(--v-xl);padding:22px 22px 20px;
+.consent-gate{display:flex;gap:16px;align-items:flex-start;margin:var(--v-xl) 0 var(--card-gap);padding:var(--card-pad);
   border:1px solid var(--amber);border-radius:var(--r-lg);background:#FFFBEF}
 .consent-ico{display:inline-grid;place-items:center;flex:0 0 auto;width:44px;height:44px;
   border-radius:var(--r-md);background:#fff;font-size:22px}
-.consent-name{display:block;font-size:16px}
-.consent-desc{margin:var(--v-xs) 0 var(--v-sm);color:var(--muted);font-size:13px;line-height:1.8}
+.consent-name{display:block;font-size:var(--fs-menu);font-weight:var(--fw-menu);line-height:1.5}
+.consent-desc{margin:var(--v-xs) 0 var(--v-md);color:var(--muted);font-size:var(--fs-desc);font-weight:var(--fw-desc);line-height:1.8}
 .consent-btn{display:inline-block;padding:10px 16px;border-radius:var(--r-md);text-decoration:none;
   background:#fff;border:1px solid var(--amber);color:var(--amber-ink);font-size:13px;font-weight:700}
 .consent-btn:hover{background:var(--amber-soft)}
@@ -494,13 +511,13 @@ a.portal-tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-elev);bor
 .approach-ico{font-size:14px}
 
 /* ナナメの大人カード */
-.people-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-.person-card{display:flex;flex-direction:column;padding:22px 20px 20px;
+.people-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--card-gap)}
+.person-card{display:flex;flex-direction:column;padding:var(--card-pad);
   border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;box-shadow:var(--shadow-card)}
 .person-head{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
 .person-avatar{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;
   background:var(--teal-100);font-size:26px}
-.person-name{display:block;font-size:17px;line-height:1.5}
+.person-name{display:block;font-size:var(--fs-menu);font-weight:var(--fw-menu);line-height:1.5}
 .person-title{color:var(--muted);font-size:12px}
 .person-approach{grid-column:1/-1;justify-self:start;margin-top:var(--v-xs);padding:4px 10px;
   border-radius:var(--r-pill);background:var(--teal-50);border:1px solid var(--teal-200);
@@ -556,7 +573,7 @@ a.portal-tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-elev);bor
 .brief-masked{color:var(--teal-deepest);font-size:11px}
 .brief-src{margin-left:auto;color:var(--muted);font-size:12px}
 
-.brief-blocks{display:grid;gap:16px;margin-top:var(--v-lg)}
+.brief-blocks{display:grid;gap:var(--card-gap);margin-top:var(--v-lg)}
 .brief-block{padding:20px 22px;border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;
   box-shadow:var(--shadow-card)}
 .brief-block-label{margin:0 0 var(--v-sm);font-size:12px;font-weight:700;color:var(--teal-deep);
@@ -604,7 +621,7 @@ a.portal-tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-elev);bor
 .book-agree{display:flex;align-items:flex-start;gap:10px;margin-top:var(--v-md);padding:14px 16px;
   border:1px solid var(--line);border-radius:var(--r-md);background:#fff;font-size:14px;cursor:pointer}
 .book-agree input{margin-top:3px;width:18px;height:18px;accent-color:var(--teal-deep)}
-.book-slots{display:grid;gap:10px}
+.book-slots{display:grid;gap:var(--card-gap-sm)}
 .book-slots-note,.book-slots-lock{margin:0;color:var(--faint);font-size:12px}
 .book-slot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;
   cursor:pointer;border:1px solid var(--line);border-radius:var(--r-md);background:#fff;
@@ -646,7 +663,7 @@ a.portal-tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-elev);bor
 .vol-me{font-size:16px}
 .vol-state-note{color:var(--muted);font-size:13px}
 .vol-cal{margin-left:auto;color:var(--muted);font-size:12px}
-.vol-list{display:grid;gap:10px}
+.vol-list{display:grid;gap:var(--card-gap-sm)}
 .vol-item{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px 18px;
   border:1px solid var(--line);border-radius:var(--r-md);background:#fff}
 .vol-item-main b{display:block;font-size:15px}
@@ -661,7 +678,7 @@ a.portal-tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-elev);bor
 .vol-item-btn.is-primary:hover{background:var(--teal-deepest)}
 .vol-item-btn.is-locked{background:var(--canvas);border:1px dashed var(--line);color:var(--faint);font-weight:400}
 .vol-empty{margin:0;color:var(--faint);font-size:13px}
-.vol-slots{display:grid;gap:10px}
+.vol-slots{display:grid;gap:var(--card-gap-sm)}
 .vol-slot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;
   border:1px solid var(--line);border-radius:var(--r-md);background:#fff;font-size:14px}
 .vol-slot span{color:var(--muted);font-size:12px}
@@ -698,14 +715,14 @@ a.portal-tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-elev);bor
 .note-actions-note{color:var(--muted);font-size:12px}
 
 /* ─── ナナメの部屋：事務局（E2・E3）──────────────────── */
-.adm-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:var(--v-xl)}
+.adm-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--card-gap);margin-top:var(--v-xl)}
 .adm-kpi{padding:18px 20px;border:1px solid var(--line);border-radius:var(--r-lg);background:#fff}
 .adm-kpi strong{display:block;font-size:32px;line-height:1.2}
 .adm-kpi span{color:var(--muted);font-size:12px}
 .adm-kpi.is-warn{background:#FFFBEF;border-color:var(--amber)}
 .adm-kpi.is-alert{background:#FFF3F0;border-color:var(--coralc)}
 .adm-kpi.is-alert strong{color:var(--coral-deep)}
-.adm-list{display:grid;gap:10px}
+.adm-list{display:grid;gap:var(--card-gap-sm)}
 .adm-item{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;padding:16px 18px;
   border:1px solid var(--line);border-radius:var(--r-md);background:#fff}
 .adm-item.is-reported{background:#FFF3F0;border-color:var(--coralc)}
@@ -744,17 +761,17 @@ a.portal-tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-elev);bor
 .naname-menu-page{background:var(--canvas)}
 .home-lead{margin:0 0 var(--v-lg);color:var(--muted);line-height:var(--lh-body)}
 
-.home-card{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:var(--v-md);
-  padding:18px 20px;border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;
+.home-card{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-bottom:var(--card-gap);
+  padding:var(--card-pad);border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;
   box-shadow:var(--shadow-card)}
 .home-card.is-now{border-color:var(--teal-200);background:var(--teal-50)}
 .home-card.is-todo{border-color:var(--amber);background:#FFFBEF}
 .home-card-body{flex:1;min-width:0}
-.home-card-label{display:inline-block;margin-bottom:5px;padding:3px 10px;border-radius:var(--r-pill);
+.home-card-label{display:inline-block;margin-bottom:8px;padding:3px 10px;border-radius:var(--r-pill);
   background:var(--teal-deep);color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em}
 .home-card.is-todo .home-card-label{background:var(--amber);color:var(--amber-ink)}
-.home-card-title{display:block;font-size:16px;line-height:1.6}
-.home-card-desc{margin:5px 0 0;color:var(--muted);font-size:13px;line-height:1.75}
+.home-card-title{display:block;font-size:var(--fs-menu);font-weight:var(--fw-menu);line-height:1.6}
+.home-card-desc{margin:6px 0 0;color:var(--muted);font-size:var(--fs-desc);font-weight:var(--fw-desc);line-height:1.8}
 .home-card-quote{margin:9px 0 0;padding:11px 15px;border-left:3px solid var(--teal-200);
   border-radius:0 var(--r-sm) var(--r-sm) 0;background:#fff;font-size:14px;line-height:1.8}
 .home-card-btn{margin-left:auto;padding:11px 18px;border-radius:var(--r-md);text-decoration:none;
@@ -774,3 +791,12 @@ a.portal-tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-elev);bor
 .login-single input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(48,188,167,.22);outline:none}
 .login-foot-note{margin-top:var(--v-xl);padding-top:var(--v-md);border-top:1px solid var(--line);
   color:var(--faint);font-size:12px;line-height:1.8}
+
+/* ─── スマホ幅のカード（2026-12-13）─────────────────────────
+   幅が狭いときはカードの内側を少し詰め、ホームのカードはボタンを本文の下に回す
+   （横に並べると本文が数文字ずつで折り返して読みにくい）。 */
+@media(max-width:720px){
+  :root{--card-gap:20px;--card-pad:22px 20px;--section-gap:40px}
+  .home-card-body{flex-basis:100%}
+  .home-card-btn{margin-left:0}
+}
